@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/archive/?", "dest": "/index.html" },
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
+  ]
+}
