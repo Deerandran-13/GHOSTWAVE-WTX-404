@@ -27,12 +27,9 @@ By activating **TUNE INTO THE LAST SIGNAL** (or sweeping the analog dial via mou
 
 ## Features
 
-- **Genuine HTTP 404 Routing**: Every unknown URL returns an actual **HTTP 404** status code (not HTTP 200) across:
-  - Production Node server (`server.mjs`)
-  - Vite dev & preview servers (`realHttp404Plugin` in `vite.config.ts`)
-  - Vercel (`vercel.json`)
-  - Netlify (`netlify.toml`)
-  - GitHub Pages / Cloudflare Pages (`dist/404.html`)
+- **Genuine HTTP 404 Routing**: Every unknown URL returns an actual **HTTP 404** status code (not HTTP 200):
+  - **Production deployment verified on Railway** using `server.mjs`.
+  - Additional configurations are provided for Vite development/preview (`realHttp404Plugin` in `vite.config.ts`), Vercel (`vercel.json`), Netlify (`netlify.toml`), GitHub Pages, and Cloudflare Pages (`dist/404.html`). Those additional hosting platforms have not been independently deployed and tested.
 - **Dynamic Path Diagnostics**: Displays the exact requested missing path, deterministic sector code, and carrier diagnosis without pretending the invalid route is a real page.
 - **Interactive Shortwave Receiver**:
   - Custom SVG + CSS analog frequency scale (`4.5`–`9.5 MHz`), rotary dial, and VU signal-strength meter (`dBm` + percentage + text status).
@@ -113,9 +110,17 @@ The production server listens on `http://localhost:4173` (or `process.env.PORT`)
 
 Verified live against the deployed Railway domain (`https://ghostwave-web-production.up.railway.app`) using `curl.exe`:
 
-- `GET /` — Expected and verified: **HTTP 200 OK**
-- `GET /nope` — Expected and verified: **HTTP 404 Not Found**
-- `GET /deep/missing/route` — Expected and verified: **HTTP 404 Not Found**
+- `GET /` → HTTP 200 OK.
+- `GET /nope` → HTTP 404 Not Found.
+- `GET /deep/missing/route` → HTTP 404 Not Found.
+
+### Static Asset Verification
+
+Observed in Chrome DevTools Network on the live Railway deployment:
+
+- Main JavaScript bundle: HTTP 200 OK.
+- Main CSS bundle: HTTP 200 OK.
+- Google Fonts stylesheet: HTTP 200 OK.
 
 ---
 
