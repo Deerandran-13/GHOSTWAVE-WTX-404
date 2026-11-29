@@ -9,11 +9,13 @@ import {
 interface TransmissionLogProps {
   isTuned: boolean;
   isHiddenUnlocked: boolean;
+  echoFragment: string;
 }
 
 export const TransmissionLog: React.FC<TransmissionLogProps> = ({
   isTuned,
   isHiddenUnlocked,
+  echoFragment,
 }) => {
   return (
     <section
@@ -47,6 +49,10 @@ export const TransmissionLog: React.FC<TransmissionLogProps> = ({
               </p>
             ))}
           </blockquote>
+
+          <p className="path-echo-fragment">{echoFragment}</p>
+
+          <p className="path-echo-fragment">{echoFragment}</p>
 
           <div className="station-archive-record">
             <div className="archive-record-header">

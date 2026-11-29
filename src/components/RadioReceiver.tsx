@@ -8,10 +8,12 @@ import { TransmissionLog } from './TransmissionLog';
 
 interface RadioReceiverProps {
   onStateChange?: (isTunedOrMoved: boolean) => void;
+  echoFragment: string;
 }
 
 export const RadioReceiver: React.FC<RadioReceiverProps> = ({
   onStateChange,
+  echoFragment,
 }) => {
   const [frequencyMHz, setFrequencyMHz] = useState<number>(STATION_INFO.initialFreqMHz);
   const [isTuning, setIsTuning] = useState<boolean>(false);
@@ -221,7 +223,11 @@ export const RadioReceiver: React.FC<RadioReceiverProps> = ({
       </div>
 
       {/* Demodulated output & station log */}
-      <TransmissionLog isTuned={isTuned} isHiddenUnlocked={isHiddenUnlocked} />
+      <TransmissionLog
+        isTuned={isTuned}
+        isHiddenUnlocked={isHiddenUnlocked}
+        echoFragment={echoFragment}
+      />
     </section>
   );
 };

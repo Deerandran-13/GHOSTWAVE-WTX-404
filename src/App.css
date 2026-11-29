@@ -141,6 +141,64 @@
   color: var(--text-bone);
 }
 
+.diagnostic-suggestion {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.diag-suggestion-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--freq-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diag-suggestion-link:hover {
+  color: var(--text-bone);
+}
+
+.path-echo-fragment {
+  margin: 0;
+  padding: 10px 14px;
+  background-color: #101310;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--freq-amber);
+}
+
+.diagnostic-suggestion {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.diag-suggestion-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--freq-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diag-suggestion-link:hover {
+  color: var(--text-bone);
+}
+
+.path-echo-fragment {
+  margin: 0;
+  padding: 10px 14px;
+  background-color: #101310;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--freq-amber);
+}
+
 /* ==========================================================================
    VINTAGE SHORTWAVE RADIO CHASSIS
    ========================================================================== */

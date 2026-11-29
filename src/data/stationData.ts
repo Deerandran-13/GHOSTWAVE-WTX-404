@@ -2,6 +2,12 @@ export interface PathDiagnostic {
   path: string;
   sectorCode: string;
   carrierNote: string;
+  echoFragment: string;
+}
+
+export interface SuggestedRoute {
+  path: string;
+  label: string;
 }
 
 export const STATION_INFO = {
@@ -57,6 +63,24 @@ export const EXAMPLE_MISSING_PATHS = [
   },
 ];
 
+const ARBITRARY_ECHOES = [
+  'Signal bounced off northern sea-fog; coastal relay unverified.',
+  'Faint 40-meter harmonic detected beneath dead-air static.',
+  'Automated station ID loop interrupted mid-syllable at 03:42 UTC.',
+  'Unindexed magnetic tape splice repeating on 404-second cycle.',
+];
+
+export function getSuggestedRoute(rawPath: string): SuggestedRoute | null {
+  const lower = (rawPath || '').toLowerCase();
+  if (/(arch|log|hist|rec|tape|index|reel)/.test(lower)) {
+    return { path: '/archive', label: 'STATION ARCHIVE (/archive)' };
+  }
+  if (/(home|main|start|station|wtx|index)/.test(lower)) {
+    return { path: '/', label: 'STATION HOME (/)' };
+  }
+  return null;
+}
+
 export function getPathDiagnostic(rawPath: string): PathDiagnostic {
   const normalized = rawPath || '/';
 
@@ -65,6 +89,7 @@ export function getPathDiagnostic(rawPath: string): PathDiagnostic {
       path: normalized,
       sectorCode: 'SEC-LV // VOICE CARRIER',
       carrierNote: 'Residual modulation detected on an abandoned broadcast route.',
+      echoFragment: 'VOICE ECHO // "...stay on the coastal frequency until dawn..."',
     };
   }
 
@@ -73,6 +98,7 @@ export function getPathDiagnostic(rawPath: string): PathDiagnostic {
       path: normalized,
       sectorCode: 'SEC-FF // ARCHIVE INDEX',
       carrierNote: 'Catalog entry purged during the 1989 relay shutdown.',
+      echoFragment: 'INDEX ECHO // "Reel 19-B purged from Northwatch catalog at 03:41 UTC."',
     };
   }
 
@@ -81,6 +107,7 @@ export function getPathDiagnostic(rawPath: string): PathDiagnostic {
       path: normalized,
       sectorCode: 'SEC-000 // NULL BEACON',
       carrierNote: 'Zero-index telemetry channel. No active destination mapped.',
+      echoFragment: 'BEACON ECHO // "Zero-hour carrier pulse repeating every 404 seconds."',
     };
   }
 
@@ -90,10 +117,12 @@ export function getPathDiagnostic(rawPath: string): PathDiagnostic {
     hash = (hash * 31 + normalized.charCodeAt(i)) % 997;
   }
   const code = String(hash).padStart(3, '0');
+  const echo = ARBITRARY_ECHOES[hash % ARBITRARY_ECHOES.length];
 
   return {
     path: normalized,
     sectorCode: `SEC-${code} // UNMAPPED ROUTE`,
     carrierNote: 'Requested destination is not broadcasting on this station.',
+    echoFragment: `CARRIER ECHO [SEC-${code}] // "${echo}"`,
   };
 }

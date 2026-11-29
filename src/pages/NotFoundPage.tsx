@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { RadioReceiver } from '../components/RadioReceiver';
 import { RecoveryNavigation } from '../components/RecoveryNavigation';
-import { getPathDiagnostic } from '../data/stationData';
+import { getPathDiagnostic, getSuggestedRoute } from '../data/stationData';
 
 interface NotFoundPageProps {
   requestedPath: string;
@@ -12,6 +12,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ requestedPath }) => 
   const [resetSignal, setResetSignal] = useState(0);
 
   const diagnostic = getPathDiagnostic(requestedPath);
+  const suggestedRoute = getSuggestedRoute(requestedPath);
 
   const handleReset = () => {
     setCanReset(false);
@@ -65,9 +66,21 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ requestedPath }) => 
             <span className="diag-key">DIAGNOSIS</span>
             <span className="diag-val">{diagnostic.carrierNote}</span>
           </div>
+          {suggestedRoute && (
+            <div className="diagnostic-row diagnostic-suggestion">
+              <span className="diag-key">NEAREST ACTIVE RELAY</span>
+              <a href={suggestedRoute.path} className="diag-suggestion-link">
+                Did you mean {suggestedRoute.label}? →
+              </a>
+            </div>
+          )}
         </section>
 
-        <RadioReceiver key={resetSignal} onStateChange={setCanReset} />
+        <RadioReceiver
+          key={resetSignal}
+          onStateChange={setCanReset}
+          echoFragment={diagnostic.echoFragment}
+        />
 
         <RecoveryNavigation canReset={canReset} onReset={handleReset} />
       </main>
