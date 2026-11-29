@@ -7,6 +7,14 @@ An interactive, analog-horror shortwave radio receiver that transforms arbitrary
 
 ---
 
+## Live Deployment
+
+- **Live Website**: https://ghostwave-web-production.up.railway.app/
+- **Platform**: Railway
+- **GitHub Repository**: https://github.com/Deerandran-13/GHOSTWAVE-WTX-404
+
+---
+
 ## Project Story
 
 In November 1989, **WTX-404 // Northwatch Shortwave Observatory** ceased regular transmissions. Its primary index remains online, but several relay routes have fallen into dead air.
@@ -35,7 +43,7 @@ By activating **TUNE INTO THE LAST SIGNAL** (or sweeping the analog dial via mou
   - **Resettable**: `REPLAY TRANSMISSION` returns the receiver to its idle `5.180 MHz` state.
 - **Accessible & Responsive**:
   - Full keyboard navigation, high-contrast `:focus-visible` outlines, `aria-live="polite"` demodulator announcements, and `prefers-reduced-motion` support.
-  - Responsive layout tested down to `360px` mobile width without horizontal overflow.
+  - Responsive CSS layout designed for `360px+` mobile, tablet, and desktop viewports.
 
 ---
 
@@ -101,8 +109,19 @@ The production server listens on `http://localhost:4173` (or `process.env.PORT`)
 
 ---
 
+## Production Verification
+
+Verified live against the deployed Railway domain (`https://ghostwave-web-production.up.railway.app`) using `curl.exe`:
+
+- `GET /` — Expected and verified: **HTTP 200 OK**
+- `GET /nope` — Expected and verified: **HTTP 404 Not Found**
+- `GET /deep/missing/route` — Expected and verified: **HTTP 404 Not Found**
+
+---
+
 ## AI Assistance & Contribution Record
 
-- **Project Concept, Direction & Hackathon Requirements**: Provided by the developer / haX.baby 404 Hackathon brief.
-- **Code, UI Design, Audio Synthesis & Documentation**: Implemented with Antigravity AI engineering assistance (scaffolding, React/TypeScript components, SVG hardware UI, CSS design system, HTTP 404 server/platform routing, and automated verification).
+- **Developer / Hackathon Direction**: Project concept, creative direction, requirements, repository setup, and final deployment ownership.
+- **ChatGPT (OpenAI)**: Assisted with concept planning, architectural discussions, development prompts, hackathon requirement analysis, and QA review.
+- **Google Antigravity**: AI-assisted implementation and engineering workflow, including React/TypeScript development, UI components, styling, audio synthesis, server routing, and verification.
 - **Third-Party Libraries**: `react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `typescript`, `oxlint`.
