@@ -47,26 +47,32 @@ By activating **TUNE INTO THE LAST SIGNAL** (or sweeping the analog dial via mou
 ## Installation & Running Locally
 
 ### Prerequisites
+
 - Node.js 20+ (verified on Node `v22.23.2`)
 - npm 10+
 
 ### Setup & Development
+
 ```bash
 npm install
 npm run dev
 ```
 
 ### Lint, Type-Check & Production Build
+
 ```bash
 npm run lint
 npm run build
 ```
 
 ### Run Production Server (with Genuine HTTP 404)
+
 ```bash
 npm start
 ```
+
 The production server listens on `http://localhost:4173` (or `process.env.PORT`):
+
 - `GET /` → `200 OK` (`dist/index.html`)
 - `GET /archive` → `200 OK` (`dist/index.html`)
 - `GET /<any-missing-path>` → `404 Not Found` (`dist/404.html`)
@@ -110,17 +116,17 @@ The production server listens on `http://localhost:4173` (or `process.env.PORT`)
 
 Verified live against the deployed Railway domain (`https://ghostwave-web-production.up.railway.app`) using `curl.exe`:
 
-- `GET /` → HTTP 200 OK.
-- `GET /nope` → HTTP 404 Not Found.
-- `GET /deep/missing/route` → HTTP 404 Not Found.
+- `GET /` → `HTTP 200 OK`
+- `GET /nope` → `HTTP 404 Not Found`
+- `GET /deep/missing/route` → `HTTP 404 Not Found`
 
 ### Static Asset Verification
 
 Observed in Chrome DevTools Network on the live Railway deployment:
 
-- Main JavaScript bundle: HTTP 200 OK.
-- Main CSS bundle: HTTP 200 OK.
-- Google Fonts stylesheet: HTTP 200 OK.
+- Main JavaScript bundle: `HTTP 200 OK`
+- Main CSS bundle: `HTTP 200 OK`
+- Google Fonts stylesheet: `HTTP 200 OK`
 
 ---
 
