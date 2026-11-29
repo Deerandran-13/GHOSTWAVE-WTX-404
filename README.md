@@ -30,7 +30,10 @@ By activating **TUNE INTO THE LAST SIGNAL** (or sweeping the analog dial via mou
 - **Genuine HTTP 404 Routing**: Every unknown URL returns an actual **HTTP 404** status code (not HTTP 200):
   - **Production deployment verified on Railway** using `server.mjs`.
   - Additional configurations are provided for Vite development/preview (`realHttp404Plugin` in `vite.config.ts`), Vercel (`vercel.json`), Netlify (`netlify.toml`), GitHub Pages, and Cloudflare Pages (`dist/404.html`). Those additional hosting platforms have not been independently deployed and tested.
-- **Dynamic Path Diagnostics**: Displays the exact requested missing path, deterministic sector code, and carrier diagnosis without pretending the invalid route is a real page.
+- **Dynamic Path Diagnostics & Smart Recovery**:
+  - Displays the exact requested missing path, deterministic sector code (`SEC-xxx`), and carrier diagnosis without pretending the invalid route is a real page.
+  - Detects near-miss URLs (such as `/archives` or `/home`) and surfaces a direct **Nearest Active Relay** suggestion to `/archive` or `/`.
+  - Reveals a unique per-path intercepted carrier echo when tuned to `7.404 MHz`.
 - **Interactive Shortwave Receiver**:
   - Custom SVG + CSS analog frequency scale (`4.5`–`9.5 MHz`), rotary dial, and VU signal-strength meter (`dBm` + percentage + text status).
   - Smooth ease-out tuning animation to `7.404 MHz` (instant under `prefers-reduced-motion`).
@@ -85,7 +88,9 @@ The production server listens on `http://localhost:4173` (or `process.env.PORT`)
 - `vite.config.ts` — Configures `base: '/'`, multi-page Rollup inputs, and `realHttp404Plugin` for dev/preview HTTP 404 responses.
 - `server.mjs` — Zero-dependency Node HTTP server for production hosting with genuine HTTP 404 status codes.
 - `vercel.json` & `netlify.toml` — Platform routing rules serving `/404.html` with HTTP `404`.
+- `src/data/stationData.ts` — Station metadata, `getPathDiagnostic`, `getSuggestedRoute`, and per-path intercept echoes.
 - `src/components/RadioReceiver.tsx` — Core receiver state machine, tuning animation, and audio integration.
+- `src/components/SignalOscilloscope.tsx` — Reactive SVG intermediate-frequency waveform display.
 - `src/components/FrequencyDial.tsx` — Analog frequency scale, rotary knob SVG, range slider, and BFO fine-tuning controls.
 - `src/components/SignalMeter.tsx` — SVG VU needle meter, segmented phosphor bar, and text-based signal status.
 - `src/components/TransmissionLog.tsx` — Recovered broadcast, `LOG #NW-89-404`, and optional `7.444 MHz` sub-carrier note.
